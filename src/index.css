@@ -1,0 +1,73 @@
+:root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #fff;
+  --surface: #fafafa;
+  --border: #e5e4e7;
+  --calendar-bg: #ffffff;
+  --calendar-control: #f3f4f6;
+  --calendar-border: #d8dae0;
+  --calendar-muted: #6b7280;
+  --calendar-disabled: #9ca3af;
+  --limit-warning: #a16207;
+  --limit-exceeded: #dc2626;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --bg: #16171d;
+    --surface: #1f2028;
+    --border: #2e303a;
+    --calendar-bg: #202127;
+    --calendar-control: #2d2f38;
+    --calendar-border: #3a3d48;
+    --calendar-muted: #9ca3af;
+    --calendar-disabled: #777b88;
+    --limit-warning: #facc15;
+    --limit-exceeded: #f87171;
+  }
+}
+
+#root {
+  min-height: 100svh;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+  text-align: center;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
