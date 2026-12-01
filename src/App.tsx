@@ -127,6 +127,39 @@ function App() {
     setSuccessMessage('')
   }
 
+  function exportOperations() {
+    const header = ['Тип', 'Сумма', 'Категория', 'Дата', 'Участник', 'Комментарий']
+    const rows = filteredOperations.map((operation) => [
+      operation.type === 'income' ? 'Доход' : 'Расход',
+      String(operation.amount),
+      operation.category,
+      operation.date,
+      operation.member,
+      operation.comment ?? '',
+    ])
+    const csv = [header, ...rows]
+      .map((row) =>
+        row
+          .map((value) => {
+            const safeValue = /^[\s]*[=+\-@]/.test(value)
+              ? `'${value}`
+              : value
+            return `"${safeValue.replace(/"/g, '""')}"`
+          })
+          .join(';'),
+      )
+      .join('\r\n')
+    const blob = new Blob([`\uFEFF${csv}`], {
+      type: 'text/csv;charset=utf-8',
+    })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `operatsii-${selectedMonth}.csv`
+    link.click()
+    URL.revokeObjectURL(url)
+  }
+
   function deleteOperation(operationId: string) {
     if (!window.confirm('Удалить эту операцию?')) {
       return
@@ -479,6 +512,14 @@ function App() {
                 onChange={(event) => setCommentSearch(event.currentTarget.value)}
               />
             </label>
+            <button
+              type="button"
+              className="export-button"
+              onClick={exportOperations}
+              disabled={filteredOperations.length === 0}
+            >
+              Экспортировать в CSV
+            </button>
           </section>
 
           <section className="operations-section">

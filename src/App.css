@@ -216,6 +216,29 @@
   background: var(--surface);
 }
 
+.operation-filters .export-button {
+  justify-self: end;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text-h);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.operation-filters .export-button:hover:not(:disabled) {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.operation-filters .export-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
 .operations-section {
   max-height: 360px;
   overflow-y: auto;
