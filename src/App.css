@@ -191,7 +191,7 @@
 
 .operation-filters {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 0;
 }
@@ -203,7 +203,8 @@
   font-weight: 600;
 }
 
-.operation-filters select {
+.operation-filters select,
+.operation-filters input {
   min-width: 0;
   width: 100%;
   box-sizing: border-box;
@@ -321,6 +322,10 @@
 
   .budget-app {
     padding: 24px 16px 40px;
+  }
+
+  .operation-filters {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

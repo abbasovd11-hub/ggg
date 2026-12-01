@@ -43,6 +43,7 @@ function App() {
   const [editingId, setEditingId] = useState<string | null>(null)
   const [selectedMember, setSelectedMember] = useState<FamilyMember | ''>('')
   const [selectedCategory, setSelectedCategory] = useState<Category | ''>('')
+  const [commentSearch, setCommentSearch] = useState('')
 
   const categories =
     type === 'expense' ? EXPENSE_CATEGORIES : INCOME_CATEGORIES
@@ -63,7 +64,11 @@ function App() {
   const filteredOperations = monthOperations.filter(
     (operation) =>
       (selectedMember === '' || operation.member === selectedMember) &&
-      (selectedCategory === '' || operation.category === selectedCategory),
+      (selectedCategory === '' || operation.category === selectedCategory) &&
+      (commentSearch.trim() === '' ||
+        operation.comment
+          ?.toLocaleLowerCase('ru-RU')
+          .includes(commentSearch.trim().toLocaleLowerCase('ru-RU'))),
   )
 
   function handleTypeChange(nextType: OperationType) {
@@ -464,6 +469,15 @@ function App() {
                   </option>
                 ))}
               </select>
+            </label>
+            <label>
+              Поиск по комментарию
+              <input
+                type="search"
+                value={commentSearch}
+                placeholder="Введите текст"
+                onChange={(event) => setCommentSearch(event.currentTarget.value)}
+              />
             </label>
           </section>
 
